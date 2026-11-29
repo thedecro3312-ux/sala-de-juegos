@@ -220,6 +220,7 @@
   .cover-c6{background:linear-gradient(135deg,#1a1408,#8a6d1b 55%,#2e2410)}
   .cover-c7{background:linear-gradient(135deg,#101d33,#2f5d8a 55%,#173a56)}
   .cover-c8{background:linear-gradient(135deg,#0e2a3d,#1f7a8c 55%,#57b7c9)}
+  .cover-c9{background:linear-gradient(135deg,#0d0221,#b5179e 55%,#00e5ff)}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
   .card-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:800;margin:0;line-height:1.1}
   .card-body p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55;flex:1}
@@ -436,9 +437,9 @@
         <p class="lede">Todos los juegos que hemos hecho para jugar juntos, en un solo lugar. Los que ya están listos se abren desde aquí, y cada juego nuevo que creemos se suma a la colección.</p>
       </div>
       <div class="stats" aria-label="Resumen de la sala">
-        <div class="stat"><b id="stat-total">7</b><span>en la sala</span></div>
-        <div class="stat"><b>7</b><span>multijugador</span></div>
-        <div class="stat"><b>2</b><span>en camino</span></div>
+        <div class="stat"><b id="stat-total">8</b><span>en la sala</span></div>
+        <div class="stat"><b>8</b><span>multijugador</span></div>
+        <div class="stat"><b>1</b><span>en camino</span></div>
       </div>
     </div>
   </header>
@@ -750,15 +751,28 @@ var GAMES = [
     controls:"Espacio / W para aletear · En móvil: tocar cada mitad de la pantalla · P pausa",
     glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="11" cy="13" rx="6.5" ry="5"/><path d="M16.5 11.5 21 10l-3.4 2.6L21 15l-4.5-1.5"/><circle cx="13.5" cy="11.5" r=".6" fill="#fff"/><path d="M8.5 15.5c1.8.4 3.6-.2 4.8-1.6"/><path d="M6 8.5c1.2-1.4 3-2 4.8-1.7"/></svg>',
     url:"flappy-bird-multijugador.html"
+  },
+  {
+    id:"cartas-de-colores",
+    name:"Cartas de Colores",
+    genre:"Cartas",
+    cats:["multi","cartas"],
+    players:"1–4", minP:1, maxP:4,
+    coverClass:"cover-c9",
+    cover:"portadas/cartas-de-colores.png",
+    shots:["portadas/cartas-de-colores-captura.png"],
+    status:"live", statusText:"En línea",
+    platform:"Navegador · PC y móvil",
+    desc:"El UNO ciberpunk: juega tus cartas por color o número, usa los especiales y grita ¡UNO! antes de quedarte sin cartas. Contra la CPU, en local o en línea.",
+    long:"Cartas de Colores es el UNO ciberpunk con arte de Ristu en las 54 cartas. 4 modos: Clásico (manos de 7 cartas, puntos a 500), Rápido (manos de 5, una ronda gana), Reglas Locas (se pueden apilar +2 y +4, el 0 rota las manos, el 7 intercambia tu mano con otro jugador y se puede entrar fuera de turno) y Equipos 2v2 (puntos por equipo a 500). 3 formas de jugar: contra la CPU (Robo, Pixel y Nova, en Fácil, Normal o Difícil), en local de 2 a 4 humanos pasando el dispositivo, y en línea con código de sala de 4 letras. Hay que decir ¡UNO! al quedarse con una carta o se recibe un castigo de +2.",
+    how:["Elige un modo: Clásico, Rápido, Reglas Locas o Equipos 2v2.","Contra la CPU: Robo, Pixel y Nova, en Fácil, Normal o Difícil.","En local: de 2 a 4 humanos pasando el dispositivo.","En línea: crea una sala y comparte el código de 4 letras, o únete a una.","Di ¡UNO! al quedarte con una carta o recibes un castigo de +2."],
+    controls:"Clic / toque para jugar tus cartas",
+    glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-8 9 12)"/><rect x="10" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11)"/><ellipse cx="14.5" cy="11.5" rx="3.4" ry="2.2" transform="rotate(-24 14.5 11.5)"/></svg>',
+    url:"cartas-de-colores.html"
   }
 ];
 
 var SOON = [
-  {
-    id:"uno", name:"Cartas de Colores", votes:0,
-    desc:"El clásico de descarte con +2, reversas y brincos, en línea con código de sala. Partidas rápidas para reírse sin reglas complicadas.",
-    glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-8 9 12)"/><rect x="10" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11)"/><ellipse cx="14.5" cy="11.5" rx="3.4" ry="2.2" transform="rotate(-24 14.5 11.5)"/></svg>'
-  },
   {
     id:"mafia", name:"Mafia: El Impostor", votes:0,
     desc:"Roles secretos: de noche el impostor actúa y de día todos discuten y votan para descubrirlo. Puro acusarse entre amigos.",
