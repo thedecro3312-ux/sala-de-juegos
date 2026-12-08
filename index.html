@@ -233,6 +233,7 @@
   .cover-c8{background:linear-gradient(135deg,#0e2a3d,#1f7a8c 55%,#57b7c9)}
   .cover-c9{background:linear-gradient(135deg,#0d0221,#b5179e 55%,#00e5ff)}
   .cover-c10{background:linear-gradient(135deg,#123524,#2f9e44 55%,#74c0fc)}
+  .cover-c11{background:linear-gradient(135deg,#1c1408,#e8590c 55%,#3d2c07)}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
   .card-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:800;margin:0;line-height:1.1}
   .card-body p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55;flex:1}
@@ -456,8 +457,8 @@
         <p class="lede">Todos los juegos que hemos hecho para jugar juntos, en un solo lugar. Los que ya están listos se abren desde aquí, y cada juego nuevo que creemos se suma a la colección.</p>
       </div>
       <div class="stats" aria-label="Resumen de la sala">
-        <div class="stat"><b id="stat-total">9</b><span>en la sala</span></div>
-        <div class="stat"><b id="stat-playable">7</b><span>jugables</span></div>
+        <div class="stat"><b id="stat-total">10</b><span>en la sala</span></div>
+        <div class="stat"><b id="stat-playable">8</b><span>jugables</span></div>
         <div class="stat"><b id="stat-maintenance">2</b><span>🔧 en mantenimiento</span></div>
       </div>
     </div>
@@ -487,6 +488,7 @@
       <button class="chip" type="button" data-filter="terror" aria-pressed="false">Terror</button>
       <button class="chip" type="button" data-filter="cartas" aria-pressed="false">Cartas</button>
       <button class="chip" type="button" data-filter="supervivencia" aria-pressed="false">Supervivencia</button>
+      <button class="chip" type="button" data-filter="disparos" aria-pressed="false">Disparos</button>
       <button class="chip" type="button" data-filter="fav" aria-pressed="false">Mis favoritos</button>
     </div>
   </div>
@@ -494,28 +496,28 @@
   <section aria-labelledby="feat-h">
     <div class="section-head">
       <h2 id="feat-h">El más nuevo</h2>
-      <p>Recién llegado a la sala: un mundo voxel infinito para explorar y construir.</p>
+      <p>Recién llegado a la sala: el primer juego de Yume, un FPS de oleadas con zombis.</p>
     </div>
     <article class="featured">
       <div class="featured-art" aria-hidden="true">
-        <img src="portadas/supervivencia-voxel.jpg" alt="" onerror="this.remove()">
+        <img src="portadas/operacion-arsenal.jpg" alt="" onerror="this.remove()">
       </div>
       <div class="featured-body">
         <div class="badge-row">
           <span class="badge hot">Destacado</span>
-          <span class="badge soft">Supervivencia · Voxel 3D</span>
-          <span class="badge soft">1 a 4 jugadores</span>
+          <span class="badge soft">FPS · Disparos</span>
+          <span class="badge soft">1 a 2 jugadores</span>
         </div>
-        <h3>Supervivencia Voxel</h3>
-        <p>Supervivencia voxel tipo Minecraft en un mundo infinito: pica, craftea, construye tu casa y sobrevive a la noche. Aldeas con gremio de aventureros, jefes por zona, cuevas con diamantes y multijugador con amigos.</p>
+        <h3>Operación Arsenal</h3>
+        <p>El FPS de Yume: oleadas de enemigos, zombis estilo CoD con caja misteriosa, 20 armas con recargas reales, granadas, minimapa y 9 mapas. Solo, en duelo 1vs1 o en pantalla dividida con un amigo.</p>
         <div class="meta-list">
-          <div><b>Modos</b>Solo, multijugador 2–4 o pantalla dividida en PC</div>
+          <div><b>Modos</b>8 modos: Oleadas, Zombis, Contrarreloj, Extremo y más</div>
           <div><b>Plataforma</b>PC y móvil</div>
-          <div><b>Mundo</b>Infinito, con guardado por código</div>
+          <div><b>Arsenal</b>20 armas, granadas y caja misteriosa</div>
         </div>
         <div class="cta-row">
-          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/supervivencia-voxel/">Jugar ahora</a>
-          <button class="btn ghost" type="button" data-open="supervivencia-voxel">Ver cómo se juega</button>
+          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/juego-fps/">Jugar ahora</a>
+          <button class="btn ghost" type="button" data-open="operacion-arsenal">Ver cómo se juega</button>
           <button class="btn ghost" type="button" id="feat-random">Sorpréndeme con otro</button>
         </div>
       </div>
@@ -544,6 +546,7 @@
       <button class="mood" type="button" data-mood="competir" aria-pressed="false">Quiero competir en serio</button>
       <button class="mood" type="button" data-mood="tranquilo" aria-pressed="false">Algo tranquilo para pasar el rato</button>
       <button class="mood" type="button" data-mood="explorar" aria-pressed="false">Quiero explorar y construir un mundo</button>
+      <button class="mood" type="button" data-mood="disparar" aria-pressed="false">Quiero disparar y aguantar oleadas</button>
     </div>
     <div class="tonight-result" id="tonight-result" aria-live="polite"></div>
   </section>
@@ -803,6 +806,25 @@ var GAMES = [
     controls:"WASD + ratón · En móvil: joystick y botones · M mapa · L logros",
     glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5"/><path d="M12 12v9"/></svg>',
     url:"https://thedecro3312-ux.github.io/supervivencia-voxel/"
+  },
+  {
+    id:"operacion-arsenal",
+    name:"Operación Arsenal",
+    genre:"FPS de oleadas",
+    cats:["multi","disparos"],
+    players:"1–2", minP:1, maxP:2,
+    coverClass:"cover-c11",
+    coverPad:true,
+    cover:"portadas/operacion-arsenal.jpg",
+    shots:["portadas/operacion-arsenal-ficha1.jpg","portadas/operacion-arsenal-ficha2.jpg","portadas/operacion-arsenal-ficha3.jpg"],
+    status:"live", statusText:"Jugable",
+    platform:"Navegador · PC y móvil",
+    desc:"El FPS de Yume: oleadas de enemigos, zombis estilo CoD con caja misteriosa, 20 armas con recargas reales, granadas, minimapa y 9 mapas. Solo, en duelo 1vs1 o en pantalla dividida con un amigo.",
+    long:"El primer juego de Yume en la sala: un FPS de oleadas muy completo con 8 modos — Oleadas, Zombis estilo CoD con caja misteriosa, Contrarreloj, Extremo, Juego de armas, Solo sniper, Una sola bala y Duelo 1vs1 — en 9 mapas, del Campo de tiro al Hospital abandonado. Llevas 2 armas grandes y 1 pistola de un arsenal de 20, con recargas reales, granadas, deslizarse corriendo, minimapa, rachas y rangos de la D a la S. En Zombis empiezas solo con la pistola y las armas grandes salen de la caja misteriosa. Se juega solo, en duelo o en pantalla dividida con J2 en mando, y en el móvil con joystick y botones táctiles.",
+    how:["Elige modo y mapa en el menú, escoge tus armas y pulsa Jugar.","Oleadas: aguanta cada oleada; los enemigos también disparan.","Zombis: empiezas solo con la pistola P9 y las armas grandes salen de la caja misteriosa.","Recarga con R, lanza granadas con G, cambia de arma con Q o 1–3 y deslízate corriendo con C.","En pantalla dividida, J2 entra con mando; en móvil, joystick y botones táctiles."],
+    controls:"WASD + ratón · R recargar · G granada · Q cambiar arma · En móvil: joystick y botones",
+    glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r=".8" fill="#fff" stroke="none"/></svg>',
+    url:"https://thedecro3312-ux.github.io/juego-fps/"
   }
 ];
 
@@ -842,6 +864,7 @@ function matches(g){
   if(state.filter==="terror" && g.cats.indexOf("terror")===-1) return false;
   if(state.filter==="cartas" && g.cats.indexOf("cartas")===-1) return false;
   if(state.filter==="supervivencia" && g.cats.indexOf("supervivencia")===-1) return false;
+  if(state.filter==="disparos" && g.cats.indexOf("disparos")===-1) return false;
   if(state.filter==="solo" && !(g.minP===1 && g.maxP===1)) return false;
   if(state.filter==="fav" && !state.favs[g.id]) return false;
   if(state.players==="1" && !(g.minP===1 && g.maxP===1)) return false;
@@ -1076,6 +1099,7 @@ var MOODS = {
   dibujar:{ name:"Dibuja y Adivina", text:"Uno dibuja y los demás adivinan contra reloj: más de 170 palabras, pistas de letras y puntos por acertar rápido. En línea con código de sala o en modo Fiesta pasando el teléfono." },
   competir:{ name:"Duelo Neural", text:"Duelos de cartas con 352 cartas y 20 mazos: en línea con código de sala, contra la IA o en el Torneo Neural de 6 rondas. Ideal para decidir quién manda en el grupo." },
   explorar:{ name:"Supervivencia Voxel", text:"Un mundo voxel infinito para explorar, construir tu casa, craftear herramientas y bajar a las cuevas por diamantes. Aldeas con gremio de aventureros, jefes por zona y multijugador para jugarlo entre amigos." },
+  disparar:{ name:"Operación Arsenal", text:"El FPS de Yume: oleadas de enemigos y zombis estilo CoD con caja misteriosa, 20 armas con recargas reales, granadas y minimapa en 9 mapas. Solo, en duelo 1vs1 o en pantalla dividida." },
   tranquilo:{ name:"Emulador GBA", text:"Carga tu propio ROM .gba y revive un clásico de Game Boy Advance a tu ritmo, sin presión. Es para 1 a 4 jugadores: si se animan amigos, pueden enlazarse por cable link entre dispositivos en la misma WiFi." }
 };
 document.querySelector(".mood-row").addEventListener("click", function(e){
