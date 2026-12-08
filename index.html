@@ -170,6 +170,8 @@
     border-radius:6px;padding:5px 9px;
   }
   .badge.hot{background:var(--red);color:#fff}
+  .badge.maintenance{background:var(--amber);color:#241a02}
+  .featured-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .badge.soft{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
   .featured-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;margin:0;line-height:1.05}
   .featured-body p{margin:0;color:var(--ink-2);line-height:1.6;font-size:1rem}
@@ -186,6 +188,8 @@
   .btn.primary{background:var(--accent);color:var(--accent-ink)}
   .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--ink-3)}
+  .btn[disabled]{background:var(--panel-2);color:var(--ink-3);border-color:var(--line);cursor:not-allowed;opacity:.9}
+  .btn[disabled]:active{transform:none}
 
   /* ---------- Grid ---------- */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -201,6 +205,13 @@
   /* Portadas cuyo título impreso empieza pegado arriba: la imagen arranca bajo la etiqueta de género para que no la tape */
   .cover.pad .cover-img{top:42px;height:calc(100% - 42px)}
   .cover .genre,.cover .players{z-index:2}
+  .cover .maintenance-badge{
+    position:absolute;right:14px;top:14px;z-index:3;
+    font-family:"Space Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--amber);color:#241a02;border-radius:6px;padding:5px 9px;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  .card.maintenance .cover-img{filter:grayscale(.65) brightness(.72)}
   .cover .glyph{position:absolute;right:14px;bottom:8px;width:84px;height:84px;opacity:.95}
   .cover .genre{
     position:absolute;left:14px;top:14px;
@@ -221,6 +232,7 @@
   .cover-c7{background:linear-gradient(135deg,#101d33,#2f5d8a 55%,#173a56)}
   .cover-c8{background:linear-gradient(135deg,#0e2a3d,#1f7a8c 55%,#57b7c9)}
   .cover-c9{background:linear-gradient(135deg,#0d0221,#b5179e 55%,#00e5ff)}
+  .cover-c10{background:linear-gradient(135deg,#123524,#2f9e44 55%,#74c0fc)}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
   .card-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:800;margin:0;line-height:1.1}
   .card-body p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55;flex:1}
@@ -237,6 +249,13 @@
   .status-line .dot{width:8px;height:8px;border-radius:50%;flex:none}
   .st-live{color:var(--teal)} .st-live .dot{background:var(--teal)}
   .st-soon{color:var(--amber)} .st-soon .dot{background:var(--amber)}
+  .st-maintenance{color:#9a6700} .st-maintenance .dot{background:var(--amber)}
+  @media (prefers-color-scheme: dark){.st-maintenance{color:var(--amber)}}
+  .maintenance-note{
+    margin:14px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;line-height:1.5;
+    background:color-mix(in srgb, var(--amber) 18%, var(--panel));
+    border:1.5px solid var(--amber);color:var(--ink);
+  }
 
   .empty{
     display:none;text-align:center;padding:52px 20px;background:var(--panel);
@@ -437,9 +456,9 @@
         <p class="lede">Todos los juegos que hemos hecho para jugar juntos, en un solo lugar. Los que ya están listos se abren desde aquí, y cada juego nuevo que creemos se suma a la colección.</p>
       </div>
       <div class="stats" aria-label="Resumen de la sala">
-        <div class="stat"><b id="stat-total">8</b><span>en la sala</span></div>
-        <div class="stat"><b>8</b><span>multijugador</span></div>
-        <div class="stat"><b>1</b><span>en camino</span></div>
+        <div class="stat"><b id="stat-total">9</b><span>en la sala</span></div>
+        <div class="stat"><b id="stat-playable">7</b><span>jugables</span></div>
+        <div class="stat"><b id="stat-maintenance">2</b><span>🔧 en mantenimiento</span></div>
       </div>
     </div>
   </header>
@@ -467,6 +486,7 @@
       <button class="chip" type="button" data-filter="multi" aria-pressed="false">Multijugador</button>
       <button class="chip" type="button" data-filter="terror" aria-pressed="false">Terror</button>
       <button class="chip" type="button" data-filter="cartas" aria-pressed="false">Cartas</button>
+      <button class="chip" type="button" data-filter="supervivencia" aria-pressed="false">Supervivencia</button>
       <button class="chip" type="button" data-filter="fav" aria-pressed="false">Mis favoritos</button>
     </div>
   </div>
@@ -474,37 +494,28 @@
   <section aria-labelledby="feat-h">
     <div class="section-head">
       <h2 id="feat-h">El más nuevo</h2>
-      <p>Recién pulido, con gráficos mejorados y grito de verdad.</p>
+      <p>Recién llegado a la sala: un mundo voxel infinito para explorar y construir.</p>
     </div>
     <article class="featured">
       <div class="featured-art" aria-hidden="true">
-        <div class="moon"></div>
-        <svg class="figure" viewBox="0 0 120 230" fill="none">
-          <path d="M60 18c14 0 22 12 22 26 0 10-3 16-6 22l4 60c1 14 4 44 2 66l-8 30H46l-8-30c-2-22 1-52 2-66l4-60c-3-6-6-12-6-22 0-14 8-26 22-26Z" fill="#e8e4da"/>
-          <path d="M44 30c-6 22-8 52-4 84M76 30c6 22 8 52 4 84M54 24c-4 26-5 54-2 88M66 24c4 26 5 54 2 88" stroke="#0d0d10" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="60" cy="46" rx="13" ry="16" fill="#0d0d10"/>
-        </svg>
-        <div class="tv t1"></div>
-        <div class="tv t2"></div>
-        <div class="fog f1"></div>
-        <div class="fog f2"></div>
+        <img src="portadas/supervivencia-voxel.jpg" alt="" onerror="this.remove()">
       </div>
       <div class="featured-body">
         <div class="badge-row">
           <span class="badge hot">Destacado</span>
-          <span class="badge soft">Terror · 3D</span>
-          <span class="badge soft">1 a 3 jugadores</span>
+          <span class="badge soft">Supervivencia · Voxel 3D</span>
+          <span class="badge soft">1 a 4 jugadores</span>
         </div>
-        <h3>Pesadilla Retro 3D</h3>
-        <p>La Sadako acecha entre la niebla y sale de las teles. Completen los 5 rituales del mapa para escapar antes de que los atrape… o juega tú como la Sadako y caza a tus amigos. Tres mapas, tres dificultades, botiquines y screamers con grito real.</p>
+        <h3>Supervivencia Voxel</h3>
+        <p>Supervivencia voxel tipo Minecraft en un mundo infinito: pica, craftea, construye tu casa y sobrevive a la noche. Aldeas con gremio de aventureros, jefes por zona, cuevas con diamantes y multijugador con amigos.</p>
         <div class="meta-list">
-          <div><b>Modos</b>Sobreviviente o ser la Sadako</div>
-          <div><b>Plataforma</b>PC y Android</div>
-          <div><b>Mapas</b>El Claro, la Mansión y el Hospital</div>
+          <div><b>Modos</b>Solo, multijugador 2–4 o pantalla dividida en PC</div>
+          <div><b>Plataforma</b>PC y móvil</div>
+          <div><b>Mundo</b>Infinito, con guardado por código</div>
         </div>
         <div class="cta-row">
-          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/pesadilla-retro-3d/">Jugar ahora</a>
-          <button class="btn ghost" type="button" data-open="pesadilla3d">Ver cómo se juega</button>
+          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/supervivencia-voxel/">Jugar ahora</a>
+          <button class="btn ghost" type="button" data-open="supervivencia-voxel">Ver cómo se juega</button>
           <button class="btn ghost" type="button" id="feat-random">Sorpréndeme con otro</button>
         </div>
       </div>
@@ -529,9 +540,10 @@
       <p>Elige el ambiente y la sala te recomienda el juego que mejor queda con el grupo.</p>
     </div>
     <div class="mood-row" role="group" aria-label="Elegir ambiente">
-      <button class="mood" type="button" data-mood="sustos" aria-pressed="false">Quiero sustos y gritar un rato</button>
+      <button class="mood" type="button" data-mood="dibujar" aria-pressed="false">Quiero reírme dibujando con amigos</button>
       <button class="mood" type="button" data-mood="competir" aria-pressed="false">Quiero competir en serio</button>
       <button class="mood" type="button" data-mood="tranquilo" aria-pressed="false">Algo tranquilo para pasar el rato</button>
+      <button class="mood" type="button" data-mood="explorar" aria-pressed="false">Quiero explorar y construir un mundo</button>
     </div>
     <div class="tonight-result" id="tonight-result" aria-live="polite"></div>
   </section>
@@ -601,6 +613,7 @@
       </div>
       <button class="close-btn" id="modal-close" type="button" aria-label="Cerrar">✕</button>
     </div>
+    <p class="maintenance-note" id="modal-maintenance" style="display:none">🔧 En mantenimiento: este juego no se puede jugar desde la Sala por ahora. Volverá cuando esté listo.</p>
     <p class="desc" id="modal-desc"></p>
     <div class="shots-wrap" id="modal-shots-wrap">
       <h4>Capturas del juego</h4>
@@ -626,6 +639,7 @@
 var GAMES = [
   {
     id:"pesadilla3d",
+    maintenance:true,
     name:"Pesadilla Retro 3D",
     genre:"Terror 3D",
     cats:["multi","terror"],
@@ -662,6 +676,7 @@ var GAMES = [
   },
   {
     id:"pesadilla2d",
+    maintenance:true,
     name:"Pesadilla Retro",
     genre:"Terror clásico",
     cats:["multi","terror"],
@@ -769,6 +784,24 @@ var GAMES = [
     controls:"Clic / toque para jugar tus cartas",
     glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-8 9 12)"/><rect x="10" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11)"/><ellipse cx="14.5" cy="11.5" rx="3.4" ry="2.2" transform="rotate(-24 14.5 11.5)"/></svg>',
     url:"cartas-de-colores.html"
+  },
+  {
+    id:"supervivencia-voxel",
+    name:"Supervivencia Voxel",
+    genre:"Supervivencia voxel 3D",
+    cats:["multi","supervivencia"],
+    players:"1–4", minP:1, maxP:4,
+    coverClass:"cover-c10",
+    cover:"portadas/supervivencia-voxel.jpg",
+    shots:[],
+    status:"live", statusText:"En línea",
+    platform:"Navegador · PC y móvil",
+    desc:"Supervivencia voxel tipo Minecraft en un mundo infinito: pica, craftea, construye tu casa y sobrevive a la noche. Aldeas con gremio de aventureros, jefes por zona, cuevas con diamantes y multijugador con amigos.",
+    long:"El mundo voxel de Decro: terreno infinito con biomas, aldeas con gremio de aventureros y misiones, cuevas con carbón, hierro y diamantes, horno, herramientas, granjas, pesca y monturas. Cada zona tiene su jefe — el Rey Zombi, la Bruja de la Niebla y el Golem de Obsidiana — y hay luna de sangre, mochila, logros, flechas especiales y mapa completo. Tu mundo se guarda con código y puedes jugar en multijugador de 2 a 4 con sala, o en pantalla dividida en PC.",
+    how:["Crea tu mundo o entra con tu código de guardado: tu inventario y tu casa se quedan guardados.","Pica madera y piedra, craftea herramientas y construye un refugio antes de que caiga la noche.","Visita las aldeas, acepta misiones del gremio y prepárate para los jefes de cada zona.","Multijugador: crea una sala y comparte el código con tus amigos, o juega en pantalla dividida en PC."],
+    controls:"WASD + ratón · En móvil: joystick y botones · M mapa · L logros",
+    glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 7.5v9L12 21l-9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5"/><path d="M12 12v9"/></svg>',
+    url:"https://thedecro3312-ux.github.io/supervivencia-voxel/"
   }
 ];
 
@@ -807,6 +840,7 @@ function matches(g){
   if(state.filter==="multi" && g.cats.indexOf("multi")===-1) return false;
   if(state.filter==="terror" && g.cats.indexOf("terror")===-1) return false;
   if(state.filter==="cartas" && g.cats.indexOf("cartas")===-1) return false;
+  if(state.filter==="supervivencia" && g.cats.indexOf("supervivencia")===-1) return false;
   if(state.filter==="solo" && !(g.minP===1 && g.maxP===1)) return false;
   if(state.filter==="fav" && !state.favs[g.id]) return false;
   if(state.players==="1" && !(g.minP===1 && g.maxP===1)) return false;
@@ -824,34 +858,46 @@ function render(){
   grid.innerHTML = "";
   list.forEach(function(g){
     var card = document.createElement("article");
-    card.className = "card"; card.id = "card-"+g.id;
+    card.className = "card"+(g.maintenance?" maintenance":""); card.id = "card-"+g.id;
+    if(g.maintenance) card.setAttribute("data-maintenance","true");
     var fav = !!state.favs[g.id];
     card.innerHTML =
       '<div class="cover '+g.coverClass+(g.coverPad?' pad':'')+'">'+
         '<span class="glyph" aria-hidden="true">'+g.glyph+'</span>'+
         (g.cover ? '<img class="cover-img" src="'+g.cover+'" alt="Portada de '+g.name+'" loading="lazy" onerror="this.remove()">' : '')+
         '<span class="genre">'+g.genre+'</span>'+
+        (g.maintenance ? '<span class="maintenance-badge">🔧 En mantenimiento</span>' : '')+
         '<span class="players">'+usersSVG()+' '+(g.minP===1&&g.maxP===1?'1 jugador':g.players+' jugadores')+'</span>'+
       '</div>'+
       '<div class="card-body">'+
-        '<div class="status-line '+(g.status==="live"?"st-live":"st-soon")+'"><span class="dot"></span>'+g.statusText+' · '+g.platform+'</div>'+
+        '<div class="status-line '+(g.maintenance?"st-maintenance":(g.status==="live"?"st-live":"st-soon"))+'"><span class="dot"></span>'+(g.maintenance?"🔧 En mantenimiento":g.statusText)+' · '+g.platform+'</div>'+
         '<h3>'+g.name+'</h3>'+
         '<p>'+g.desc+'</p>'+
         '<div class="card-foot">'+
-          (g.url
-            ? '<a class="btn primary" data-play href="'+g.url+'">Jugar ahora</a>'
-            : '<button class="btn primary" type="button" data-open="'+g.id+'">Ver detalles</button>')+
-          (g.url ? '<button class="btn ghost" type="button" data-open="'+g.id+'">Ficha</button>' : '')+
+          (g.maintenance
+            ? '<button class="btn primary" type="button" disabled aria-disabled="true" title="En mantenimiento: no se puede jugar por ahora">🔧 En mantenimiento</button>'
+            : (g.url
+              ? '<a class="btn primary" data-play href="'+g.url+'">Jugar ahora</a>'
+              : '<button class="btn primary" type="button" data-open="'+g.id+'">Ver detalles</button>'))+
+          ((g.url || g.maintenance) ? '<button class="btn ghost" type="button" data-open="'+g.id+'">Ficha</button>' : '')+
           '<button class="fav" type="button" data-fav="'+g.id+'" aria-pressed="'+fav+'" aria-label="Marcar '+g.name+' como favorito">'+heartSVG(fav)+'</button>'+
         '</div>'+
       '</div>';
     grid.appendChild(card);
   });
   emptyEl.classList.toggle("show", list.length===0);
+  var playableCount = GAMES.filter(function(g){ return g.status==="live" && !g.maintenance; }).length;
+  var maintenanceCount = GAMES.filter(function(g){ return !!g.maintenance; }).length;
   countEl.textContent = list.length===GAMES.length
-    ? GAMES.length+" juegos en la colección"
+    ? GAMES.length+" juegos en la colección · "+playableCount+" jugables · "+maintenanceCount+" en mantenimiento"
     : "Mostrando "+list.length+" de "+GAMES.length;
-  document.getElementById("footer-count").textContent = GAMES.length+" juegos · "+SOON.length+" en camino";
+  document.getElementById("footer-count").textContent = GAMES.length+" juegos · "+playableCount+" jugables · "+maintenanceCount+" en mantenimiento · "+SOON.length+" en camino";
+  var statTotal = document.getElementById("stat-total");
+  if(statTotal) statTotal.textContent = GAMES.length;
+  var statPlayable = document.getElementById("stat-playable");
+  if(statPlayable) statPlayable.textContent = playableCount;
+  var statMaintenance = document.getElementById("stat-maintenance");
+  if(statMaintenance) statMaintenance.textContent = maintenanceCount;
 }
 
 function renderSoon(){
@@ -883,7 +929,10 @@ function openModal(id){
   document.getElementById("modal-title").textContent = g.name;
   document.getElementById("modal-badges").innerHTML =
     '<span class="badge soft">'+g.genre+'</span><span class="badge soft">'+(g.minP===1&&g.maxP===1?'1 jugador':g.players+' jugadores')+'</span>'+
-    '<span class="badge '+(g.status==="live"?"soft":"hot")+'">'+g.statusText+'</span>';
+    (g.maintenance
+      ? '<span class="badge maintenance">🔧 En mantenimiento</span>'
+      : '<span class="badge '+(g.status==="live"?"soft":"hot")+'">'+g.statusText+'</span>');
+  document.getElementById("modal-maintenance").style.display = g.maintenance ? "" : "none";
   document.getElementById("modal-desc").textContent = g.long;
   var mc = document.getElementById("modal-cover");
   mc.style.display = "";
@@ -918,9 +967,11 @@ function openModal(id){
   ul.innerHTML = "";
   g.how.forEach(function(h){ var li=document.createElement("li"); li.textContent=h; ul.appendChild(li); });
   var cta = document.getElementById("modal-cta");
-  cta.innerHTML = g.url
-    ? '<a class="btn primary" data-play href="'+g.url+'">Jugar ahora</a><button class="btn ghost" type="button" id="modal-close2">Seguir explorando</button>'
-    : '<button class="btn primary" type="button" id="modal-close2">Entendido</button>';
+  cta.innerHTML = g.maintenance
+    ? '<button class="btn primary" type="button" disabled aria-disabled="true" title="En mantenimiento: no se puede jugar por ahora">🔧 En mantenimiento</button><button class="btn ghost" type="button" id="modal-close2">Seguir explorando</button>'
+    : (g.url
+      ? '<a class="btn primary" data-play href="'+g.url+'">Jugar ahora</a><button class="btn ghost" type="button" id="modal-close2">Seguir explorando</button>'
+      : '<button class="btn primary" type="button" id="modal-close2">Entendido</button>');
   overlay.classList.add("open");
   var c2 = document.getElementById("modal-close2");
   if(c2) c2.addEventListener("click", closeModal);
@@ -999,7 +1050,7 @@ document.getElementById("players-filter").addEventListener("change", function(){
 });
 
 function pickRandom(){
-  var playable = GAMES.filter(function(g){ return g.status==="live"; });
+  var playable = GAMES.filter(function(g){ return g.status==="live" && !g.maintenance; });
   var g = playable[Math.floor(Math.random()*playable.length)];
   state.filter = "all"; state.query=""; state.players="any";
   document.getElementById("search").value = "";
@@ -1021,8 +1072,9 @@ document.getElementById("feat-random").addEventListener("click", pickRandom);
 
 /* Tonight picker */
 var MOODS = {
-  sustos:{ name:"Pesadilla Retro 3D", text:"Una Sadako que acecha desde las teles, niebla por todos lados y screamers con grito real. Si son 3, uno puede ser la Sadako y cazar a los demás." },
+  dibujar:{ name:"Dibuja y Adivina", text:"Uno dibuja y los demás adivinan contra reloj: más de 170 palabras, pistas de letras y puntos por acertar rápido. En línea con código de sala o en modo Fiesta pasando el teléfono." },
   competir:{ name:"Duelo Neural", text:"Duelos de cartas con 352 cartas y 20 mazos: en línea con código de sala, contra la IA o en el Torneo Neural de 6 rondas. Ideal para decidir quién manda en el grupo." },
+  explorar:{ name:"Supervivencia Voxel", text:"Un mundo voxel infinito para explorar, construir tu casa, craftear herramientas y bajar a las cuevas por diamantes. Aldeas con gremio de aventureros, jefes por zona y multijugador para jugarlo entre amigos." },
   tranquilo:{ name:"Emulador GBA", text:"Carga tu propio ROM .gba y revive un clásico de Game Boy Advance a tu ritmo, sin presión. Es para 1 a 4 jugadores: si se animan amigos, pueden enlazarse por cable link entre dispositivos en la misma WiFi." }
 };
 document.querySelector(".mood-row").addEventListener("click", function(e){
