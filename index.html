@@ -234,6 +234,7 @@
   .cover-c9{background:linear-gradient(135deg,#0d0221,#b5179e 55%,#00e5ff)}
   .cover-c10{background:linear-gradient(135deg,#123524,#2f9e44 55%,#74c0fc)}
   .cover-c11{background:linear-gradient(135deg,#1c1408,#e8590c 55%,#3d2c07)}
+  .cover-c12{background:linear-gradient(135deg,#2a1650,#7c5cf0 55%,#e64980)}
   .card-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
   .card-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:800;margin:0;line-height:1.1}
   .card-body p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55;flex:1}
@@ -457,8 +458,8 @@
         <p class="lede">Todos los juegos que hemos hecho para jugar juntos, en un solo lugar. Los que ya están listos se abren desde aquí, y cada juego nuevo que creemos se suma a la colección.</p>
       </div>
       <div class="stats" aria-label="Resumen de la sala">
-        <div class="stat"><b id="stat-total">10</b><span>en la sala</span></div>
-        <div class="stat"><b id="stat-playable">10</b><span>jugables</span></div>
+        <div class="stat"><b id="stat-total">11</b><span>en la sala</span></div>
+        <div class="stat"><b id="stat-playable">11</b><span>jugables</span></div>
         <div class="stat"><b id="stat-maintenance">0</b><span>🔧 en mantenimiento</span></div>
       </div>
     </div>
@@ -489,6 +490,7 @@
       <button class="chip" type="button" data-filter="cartas" aria-pressed="false">Cartas</button>
       <button class="chip" type="button" data-filter="supervivencia" aria-pressed="false">Supervivencia</button>
       <button class="chip" type="button" data-filter="disparos" aria-pressed="false">Disparos</button>
+      <button class="chip" type="button" data-filter="dibujo" aria-pressed="false">Dibujo</button>
       <button class="chip" type="button" data-filter="fav" aria-pressed="false">Mis favoritos</button>
     </div>
   </div>
@@ -496,28 +498,28 @@
   <section aria-labelledby="feat-h">
     <div class="section-head">
       <h2 id="feat-h">El más nuevo</h2>
-      <p>Recién llegado a la sala: el primer juego de Yume, un FPS de oleadas con zombis.</p>
+      <p>Recién llegado a la sala: la segunda creación de Yume, un estudio de dibujo completo en el navegador.</p>
     </div>
     <article class="featured">
       <div class="featured-art" aria-hidden="true">
-        <img src="portadas/operacion-arsenal.jpg" alt="" onerror="this.remove()">
+        <img src="portadas/dibujo-libre.jpg" alt="" onerror="this.remove()">
       </div>
       <div class="featured-body">
         <div class="badge-row">
           <span class="badge hot">Destacado</span>
-          <span class="badge soft">FPS · Disparos</span>
-          <span class="badge soft">1 a 2 jugadores</span>
+          <span class="badge soft">Dibujo · Creatividad</span>
+          <span class="badge soft">1 jugador</span>
         </div>
-        <h3>Operación Arsenal</h3>
-        <p>El FPS de Yume: oleadas de enemigos, zombis estilo CoD con caja misteriosa, 20 armas con recargas reales, granadas, minimapa y 9 mapas. Solo, en duelo 1vs1 o en pantalla dividida con un amigo.</p>
+        <h3>Dibujo Libre</h3>
+        <p>El estudio de dibujo de Yume: lienzo grande, pinceles con tipo, tamaño, opacidad, flujo, dureza y estabilizador, paleta con código de color, capas y pinceles predefinidos de tinta, lápiz, acuarela y marcador. Dibuja tranquilo y guarda tu obra en PNG o JPG.</p>
         <div class="meta-list">
-          <div><b>Modos</b>8 modos: Oleadas, Zombis, Contrarreloj, Extremo y más</div>
+          <div><b>Pinceles</b>Tinta fina, lápiz HB, acuarela, marcador y más</div>
           <div><b>Plataforma</b>PC y móvil</div>
-          <div><b>Arsenal</b>20 armas, granadas y caja misteriosa</div>
+          <div><b>Guardar</b>Proyecto con capas, PNG o JPG</div>
         </div>
         <div class="cta-row">
-          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/juego-fps/">Jugar ahora</a>
-          <button class="btn ghost" type="button" data-open="operacion-arsenal">Ver cómo se juega</button>
+          <a class="btn primary" data-play href="https://thedecro3312-ux.github.io/dibujo-libre/">Dibujar ahora</a>
+          <button class="btn ghost" type="button" data-open="dibujo-libre">Ver cómo se usa</button>
           <button class="btn ghost" type="button" id="feat-random">Sorpréndeme con otro</button>
         </div>
       </div>
@@ -547,6 +549,7 @@
       <button class="mood" type="button" data-mood="tranquilo" aria-pressed="false">Algo tranquilo para pasar el rato</button>
       <button class="mood" type="button" data-mood="explorar" aria-pressed="false">Quiero explorar y construir un mundo</button>
       <button class="mood" type="button" data-mood="disparar" aria-pressed="false">Quiero disparar y aguantar oleadas</button>
+      <button class="mood" type="button" data-mood="crear" aria-pressed="false">Quiero dibujar tranquilo</button>
     </div>
     <div class="tonight-result" id="tonight-result" aria-live="polite"></div>
   </section>
@@ -698,7 +701,7 @@ var GAMES = [
     id:"dibuja",
     name:"Dibuja y Adivina",
     genre:"Dibujo y adivinanzas",
-    cats:["multi"],
+    cats:["multi","dibujo"],
     players:"2–6", minP:2, maxP:6,
     coverClass:"cover-c5",
     coverPad:true,
@@ -823,6 +826,25 @@ var GAMES = [
     controls:"WASD + ratón · R recargar · G granada · Q cambiar arma · En móvil: joystick y botones",
     glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r=".8" fill="#fff" stroke="none"/></svg>',
     url:"https://thedecro3312-ux.github.io/juego-fps/"
+  },
+  {
+    id:"dibujo-libre",
+    name:"Dibujo Libre",
+    genre:"Dibujo y creatividad",
+    cats:["dibujo"],
+    players:"1", minP:1, maxP:1,
+    coverClass:"cover-c12",
+    coverPad:true,
+    cover:"portadas/dibujo-libre.jpg",
+    shots:["portadas/dibujo-libre-ficha1.jpg","portadas/dibujo-libre-ficha2.jpg","portadas/dibujo-libre-ficha3.jpg"],
+    status:"live", statusText:"Jugable",
+    platform:"Navegador · PC y móvil",
+    desc:"El estudio de dibujo de Yume, su segunda creación en la sala: lienzo grande, pinceles con tipo, tamaño, opacidad, flujo, dureza y estabilizador, paleta con código de color y pinceles predefinidos de tinta, lápiz, acuarela y marcador. Dibuja tranquilo y guarda tu obra.",
+    long:"La segunda creación de Yume en la sala, después de Operación Arsenal: un estudio de dibujo completo en el navegador, sin instalar nada. Lienzo de 1920×1080 con capas, herramientas de pincel, borrador, relleno, formas y texto, y un panel de pincel muy fino: tipo (redondo suave y más), tamaño, opacidad, flujo, dureza, estabilizador y dispersión, con vista previa del trazo. La paleta trae colores listos, colores recientes y código hexadecimal para el tono exacto, y los pinceles predefinidos — tinta fina, lápiz HB, acuarela, marcador, carboncillo, tiza pastel — cambian la sensación de cada trazo. Al terminar, guarda el proyecto con sus capas para seguir luego, o exporta tu obra en PNG o JPG.",
+    how:["Elige un color en la paleta o escribe su código hexadecimal para el tono exacto.","Ajusta el pincel a tu gusto: tipo, tamaño, opacidad, flujo, dureza y estabilizador, o prueba un predefinido como tinta fina, acuarela o marcador.","Dibuja con el ratón o el dedo; usa capas para separar el fondo, el trazo y los detalles.","Guarda el proyecto para seguir dibujando luego, o exporta tu obra en PNG o JPG."],
+    controls:"Ratón o dedo para dibujar · Panel de color y pincel a la derecha",
+    glyph:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-.6-1.6-.6-2.6c0-1.2 1-2.4 2.6-2.4H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="10.5" r="1" fill="#fff" stroke="none"/><circle cx="12" cy="7.5" r="1" fill="#fff" stroke="none"/><circle cx="16.5" cy="10.5" r="1" fill="#fff" stroke="none"/></svg>',
+    url:"https://thedecro3312-ux.github.io/dibujo-libre/"
   }
 ];
 
@@ -863,6 +885,7 @@ function matches(g){
   if(state.filter==="cartas" && g.cats.indexOf("cartas")===-1) return false;
   if(state.filter==="supervivencia" && g.cats.indexOf("supervivencia")===-1) return false;
   if(state.filter==="disparos" && g.cats.indexOf("disparos")===-1) return false;
+  if(state.filter==="dibujo" && g.cats.indexOf("dibujo")===-1) return false;
   if(state.filter==="solo" && !(g.minP===1 && g.maxP===1)) return false;
   if(state.filter==="fav" && !state.favs[g.id]) return false;
   if(state.players==="1" && !(g.minP===1 && g.maxP===1)) return false;
@@ -1098,6 +1121,7 @@ var MOODS = {
   competir:{ name:"Duelo Neural", text:"Duelos de cartas con 352 cartas y 20 mazos: en línea con código de sala, contra la IA o en el Torneo Neural de 6 rondas. Ideal para decidir quién manda en el grupo." },
   explorar:{ name:"Supervivencia Voxel", text:"Un mundo voxel infinito para explorar, construir tu casa, craftear herramientas y bajar a las cuevas por diamantes. Aldeas con gremio de aventureros, jefes por zona y multijugador para jugarlo entre amigos." },
   disparar:{ name:"Operación Arsenal", text:"El FPS de Yume: oleadas de enemigos y zombis estilo CoD con caja misteriosa, 20 armas con recargas reales, granadas y minimapa en 9 mapas. Solo, en duelo 1vs1 o en pantalla dividida." },
+  crear:{ name:"Dibujo Libre", text:"El estudio de dibujo de Yume: lienzo grande, pinceles de tinta, lápiz, acuarela y marcador, paleta con código de color y capas. Sin reloj ni rivales: dibuja a tu ritmo y guarda tu obra en PNG o JPG." },
   tranquilo:{ name:"Emulador GBA", text:"Carga tu propio ROM .gba y revive un clásico de Game Boy Advance a tu ritmo, sin presión. Es para 1 a 4 jugadores: si se animan amigos, pueden enlazarse por cable link entre dispositivos en la misma WiFi." }
 };
 document.querySelector(".mood-row").addEventListener("click", function(e){
